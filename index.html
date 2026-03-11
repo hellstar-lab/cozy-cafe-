@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cozy Cafe</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Space+Mono:wght@400;700&display=swap&font-display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- GLTFLoader -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/loaders/GLTFLoader.js"></script>
+  <!-- GSAP Core -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <!-- GSAP ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+  <!-- CSS Import Order -->
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/typography.css">
+  <link rel="stylesheet" href="css/cursor.css">
+  <link rel="stylesheet" href="css/grain.css">
+  <link rel="stylesheet" href="css/sections/hero.css">
+  <link rel="stylesheet" href="css/sections/interior.css">
+  <link rel="stylesheet" href="css/sections/menu.css">
+  <link rel="stylesheet" href="css/sections/about.css">
+  <link rel="stylesheet" href="css/sections/cafe-scene.css">
+  <link rel="stylesheet" href="css/sections/location.css">
+  <link rel="stylesheet" href="css/sections/footer.css">
+  <link rel="stylesheet" href="css/marquee.css">
+</head>
+<body style="background-color: #0A0705; margin: 0; padding: 0; min-height: 100vh;">
+
+  <div id="preloader">
+      <div class="preloader-inner">
+          <h1 class="preloader-title">
+              <span>C</span>
+              <span>O</span>
+              <span>Z</span>
+              <span>Y</span>
+              <span>&nbsp;</span>
+              <span>C</span>
+              <span>A</span>
+              <span>F</span>
+              <span>E</span>
+          </h1>
+
+          <div class="preloader-bar">
+              <div class="preloader-progress"></div>
+          </div>
+      </div>
+  </div>
+
+  <section id="hero">
+      <canvas id="hero-canvas"></canvas>
+      <video
+        id="hero-video"
+        src="assets/videos/hero-cup.mp4"
+        poster="assets/images/hero-cup.jpg"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto">
+      </video>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+          <span class="section-label">Est. 2019 · Dehradun</span>
+          
+          <h1 class="hero-title">
+              <span class="word-cozy">COZY</span>
+              <span class="word-cafe">CAFE</span>
+          </h1>
+          
+          <p class="hero-subtitle">Where every cup tells a story.</p>
+          
+          <div class="scroll-hint">
+              Scroll to Explore
+              <span class="arrow">↓</span>
+          </div>
+      </div>
+      <div class="hero-glow"></div>
+  </section>
+
+  <section id="interior">
+    <video
+      id="interior-video"
+      src="assets/videos/interior.mp4"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto">
+    </video>
+
+    <div class="interior-overlay"></div>
+
+    <div class="interior-text">
+      <span class="word-reveal" data-word="CRAFTED">
+        CRAFTED
+      </span>
+      <span class="word-reveal" data-word="WITH">
+        WITH
+      </span>
+      <span class="word-reveal" data-word="LOVE">
+        LOVE
+      </span>
+    </div>
+  </section>
+
+  <div id="marquee-strip">
+    <div class="marquee-track">
+      <span class="marquee-content">
+        COZY CAFE · DEHRADUN · CRAFTED SLOW · SAVOURED DEEP · EST. 2019 · 
+      </span>
+      <span class="marquee-content" aria-hidden="true">
+        COZY CAFE · DEHRADUN · CRAFTED SLOW · SAVOURED DEEP · EST. 2019 · 
+      </span>
+      <span class="marquee-content" aria-hidden="true">
+        COZY CAFE · DEHRADUN · CRAFTED SLOW · SAVOURED DEEP · EST. 2019 · 
+      </span>
+    </div>
+  </div>
+
+  <section id="menu">
+    <div class="menu-header">
+      <span class="section-label">
+        What we serve
+      </span>
+      <h2 class="menu-title">
+        <span>O</span><span>U</span><span>R</span><span>&nbsp;</span><span>M</span><span>E</span><span>N</span><span>U</span>
+      </h2>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-column" id="drinks-column">
+        <span class="column-label">Drinks</span>
+      </div>
+
+      <div class="menu-column" id="food-column">
+        <span class="column-label">Food</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="about-image-wrap">
+      <img 
+        src="assets/images/hands.jpg"
+        alt="Hands holding coffee"
+        class="about-image"
+      >
+    </div>
+
+    <div class="about-content">
+      <span class="section-label">
+        Our story
+      </span>
+
+      <h2 class="about-heading">
+        We believe coffee<br>
+        <em>is a conversation.</em>
+      </h2>
+
+      <p class="about-body">
+        Tucked away in the heart of Dehradun, Cozy Cafe was born from a simple obsession — making each cup worthy of the moment it's shared in. We source, we craft, we obsess over every detail. So you don't have to.
+      </p>
+
+      <div class="about-stats">
+        <div class="stat">
+          <span class="stat-number" data-target="2019">0</span>
+          <span class="stat-label">Established</span>
+        </div>
+
+        <div class="stat">
+          <span class="stat-number" data-target="47">0</span>
+          <span class="stat-label">Menu Items</span>
+        </div>
+
+        <div class="stat">
+          <span class="stat-number infinity">∞</span>
+          <span class="stat-label">Good Vibes</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cafe-scene">
+    <canvas id="scene-canvas"></canvas>
+
+    <div class="scene-hint">
+      <span>Hover over items to explore</span>
+    </div>
+
+    <div id="tooltip" class="scene-tooltip"></div>
+  </section>
+
+  <!-- ── LOCATION ── -->
+  <section id="location">
+
+    <!-- Cinematic letterbox bars -->
+    <div class="loc-bar loc-bar--top"></div>
+    <div class="loc-bar loc-bar--bottom"></div>
+
+    <!-- Left: dark text panel -->
+    <div class="loc-panel loc-panel--text">
+
+      <div class="loc-text-inner">
+        <span class="loc-eyebrow">Find us</span>
+
+        <!-- Title split into spans for per-letter animation -->
+        <h2 class="loc-title">
+          <span class="loc-letter">V</span><span class="loc-letter">I</span><span class="loc-letter">S</span><span class="loc-letter">I</span><span class="loc-letter">T</span>&nbsp;<span class="loc-letter">U</span><span class="loc-letter">S</span>
+        </h2>
+
+        <!-- Amber divider line -->
+        <div class="loc-divider"></div>
+
+        <div class="location-details">
+          <div class="detail-block">
+            <span class="detail-label">Address</span>
+            <span class="detail-value">
+              123 Coffee Lane, Rajpur Road<br>
+              Dehradun, Uttarakhand 248001
+            </span>
+          </div>
+
+          <div class="detail-block">
+            <span class="detail-label">Hours</span>
+            <span class="detail-value">
+              Mon–Fri: 7:00 AM – 10:00 PM<br>
+              Sat–Sun: 8:00 AM – 11:00 PM
+            </span>
+          </div>
+
+          <div class="detail-block">
+            <span class="detail-label">Connect</span>
+            <a
+              href="https://instagram.com/cozycafe"
+              class="detail-link"
+              data-cursor="hover"
+            >@cozycafe ↗</a>
+          </div>
+        </div>
+
+        <!-- Coordinates easter egg -->
+        <span class="loc-coords">30.3165° N, 78.0322° E</span>
+      </div>
+
+    </div>
+
+    <!-- Right: video panel -->
+    <div class="loc-panel loc-panel--video">
+      <div class="loc-video-mask">
+        <video
+          id="location-video"
+          src="assets/videos/exterior.mp4"
+          poster="assets/images/exterior.jpg"
+          autoplay
+          muted
+          loop
+          playsinline
+        ></video>
+        <!-- Gradient edge fade into dark panel -->
+        <div class="loc-video-fade"></div>
+        <!-- Ambient dust particles canvas -->
+        <canvas id="loc-dust-canvas"></canvas>
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- ── FOOTER ── -->
+  <footer id="footer">
+    <div class="footer-brand">
+      <h2 class="footer-title">COZY CAFE</h2>
+      <span class="footer-est">Est. 2019 · Dehradun</span>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2025 Cozy Cafe. All rights reserved.</span>
+      <span>Crafted with love ♥</span>
+    </div>
+  </footer>
+
+
+  <script src="js/cursor.js" defer></script>
+  <script src="js/scene-hero.js" defer></script>
+  <script src="js/scene-interior.js" defer></script>
+  <script src="js/scroll-animations.js" defer></script>
+  <script src="js/marquee.js" defer></script>
+  <script src="js/loader.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

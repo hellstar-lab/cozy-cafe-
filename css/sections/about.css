@@ -1,0 +1,109 @@
+/* Cozy Cafe — About Section Styles */
+
+#about {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+    align-items: stretch;
+    background: #0A0705;
+}
+
+.about-image-wrap {
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+.about-image-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(10,7,5,0.6), transparent);
+    pointer-events: none;
+}
+
+.about-image {
+    position: absolute;
+    top: -15%;
+    left: 0;
+    width: 100%;
+    height: 130%;
+    object-fit: cover;
+    object-position: center;
+    will-change: transform;
+}
+
+.about-content {
+    padding: 10vw 8vw;
+    background: #0A0705;
+    align-self: center;
+}
+
+.about-heading {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(36px, 4vw, 60px);
+    line-height: 1.2;
+    margin: 20px 0 24px;
+    color: #F5ECD7;
+}
+
+.about-heading em {
+    font-weight: 300;
+    font-style: italic;
+    color: #C17B2F;
+}
+
+.about-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(17px, 1.8vw, 22px);
+    line-height: 1.8;
+    color: #7A6A55;
+    margin: 0;
+}
+
+.about-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(193,123,47,0.15);
+}
+
+.stat-number {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(36px, 4vw, 56px);
+    color: #E8C068;
+    display: block;
+}
+
+.stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #7A6A55;
+}
+
+@media (max-width: 900px) {
+    #about {
+        grid-template-columns: 1fr;
+    }
+    
+    .about-image-wrap {
+        height: 50vh;
+    }
+    
+    .about-content {
+        padding: 60px 40px;
+    }
+    
+    .about-stats {
+        flex-wrap: wrap;
+        gap: 32px;
+    }
+}

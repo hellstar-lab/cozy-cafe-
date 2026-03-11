@@ -1,0 +1,257 @@
+/* Cozy Cafe — Location Section: Cinematic Split Panel */
+
+/* ── Section ── */
+#location {
+    position: relative;
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+    background: #000;
+}
+
+/* ─────────────────────────────────────
+   LETTERBOX BARS (cinematic reveal)
+───────────────────────────────────── */
+.loc-bar {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 9vh;
+    background: #000;
+    z-index: 20;
+    pointer-events: none;
+}
+.loc-bar--top { top: 0; transform-origin: top; }
+.loc-bar--bottom { bottom: 0; transform-origin: bottom; }
+
+/* ─────────────────────────────────────
+   PANELS
+───────────────────────────────────── */
+.loc-panel {
+    position: relative;
+    height: 100%;
+}
+
+/* LEFT — dark text panel */
+.loc-panel--text {
+    width: 48%;
+    background: #0a0705;
+    display: flex;
+    align-items: center;
+    z-index: 2;
+    flex-shrink: 0;
+}
+
+/* RIGHT — video panel */
+.loc-panel--video {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ─────────────────────────────────────
+   TEXT PANEL INNER
+───────────────────────────────────── */
+.loc-text-inner {
+    padding: 0 7vw 0 10vw;
+    width: 100%;
+}
+
+/* Eyebrow label */
+.loc-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #C17B2F;
+    display: block;
+    margin-bottom: 20px;
+    opacity: 0; /* animated in */
+}
+
+/* Per-letter title */
+.loc-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(52px, 7vw, 108px);
+    color: #F5ECD7;
+    margin: 0 0 24px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    display: block;
+    overflow: visible;
+}
+
+.loc-letter {
+    display: inline-block;
+    opacity: 0; /* animated in */
+    transform: translateY(60px);
+    will-change: transform, opacity;
+}
+
+/* Amber divider line */
+.loc-divider {
+    width: 0%;            /* animated scaleX */
+    height: 1px;
+    background: linear-gradient(to right, #c17b2f, #e8c068, transparent);
+    margin-bottom: 36px;
+    transform-origin: left;
+}
+
+/* ─────────────────────────────────────
+   DETAIL BLOCKS
+───────────────────────────────────── */
+.location-details {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-bottom: 40px;
+}
+
+.detail-block {
+    opacity: 0; /* animated in */
+    transform: translateY(20px);
+}
+
+.detail-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #C17B2F;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.detail-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: clamp(16px, 1.6vw, 21px);
+    color: #E8DECE;
+    line-height: 1.65;
+    display: block;
+}
+
+.detail-link {
+    color: #E8C068;
+    text-decoration: none;
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.3s, letter-spacing 0.35s;
+    position: relative;
+}
+
+.detail-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: #E8C068;
+    transition: width 0.35s ease;
+}
+
+.detail-link:hover {
+    color: #F5ECD7;
+    letter-spacing: 0.14em;
+}
+.detail-link:hover::after { width: 100%; }
+
+/* GPS coordinates */
+.loc-coords {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    color: #3a2e22;
+    display: block;
+    opacity: 0;
+    margin-top: 8px;
+    transition: color 0.4s;
+}
+#location:hover .loc-coords { color: #7A6A55; }
+
+/* ─────────────────────────────────────
+   VIDEO PANEL
+───────────────────────────────────── */
+.loc-video-mask {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+#location-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Ken Burns — slow zoom */
+    animation: kenBurns 22s ease-in-out infinite alternate;
+    transform-origin: center;
+    z-index: 0;
+}
+
+@keyframes kenBurns {
+    0%   { transform: scale(1.0) translate(0%, 0%); }
+    33%  { transform: scale(1.06) translate(-1%, 0.5%); }
+    66%  { transform: scale(1.09) translate(0.5%, -1%); }
+    100% { transform: scale(1.04) translate(-0.5%, 0.5%); }
+}
+
+/* Gradient fade into text panel */
+.loc-video-fade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgba(10,7,5,0.92) 0%,
+        rgba(10,7,5,0.35) 30%,
+        rgba(10,7,5,0.0) 70%
+    );
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Dust canvas */
+#loc-dust-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0.55;
+}
+
+/* ─────────────────────────────────────
+   MOBILE
+───────────────────────────────────── */
+@media (max-width: 768px) {
+    #location {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .loc-panel--text {
+        width: 100%;
+        height: auto;
+        padding: 10vh 0 5vh;
+    }
+
+    .loc-panel--video {
+        width: 100%;
+        height: 45vh;
+    }
+
+    .loc-text-inner {
+        padding: 0 7vw;
+    }
+
+    .loc-bar { height: 6vh; }
+}

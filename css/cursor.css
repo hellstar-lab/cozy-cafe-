@@ -1,0 +1,39 @@
+/* Cozy Cafe — Custom Cursor */
+
+/* Hide default cursor site-wide */
+*, *::before, *::after {
+    cursor: none !important;
+}
+
+/* Cursor dot element */
+#cursor-dot {
+    width: 8px;
+    height: 8px;
+    background: #c17b2f;
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 999999;
+    transform: translate(-50%, -50%);
+    transition: width 0.25s ease, height 0.25s ease, background 0.25s ease, border 0.2s ease;
+    will-change: transform;
+    mix-blend-mode: normal;
+}
+
+#cursor-dot.hover {
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: 1.5px solid #c17b2f;
+}
+
+#cursor-dot.video-mode {
+    width: 16px;
+    height: 16px;
+    background: transparent;
+    border: 1.5px solid #c17b2f;
+    border-radius: 0;
+    transform: translate(-50%, -50%) rotate(45deg);
+}

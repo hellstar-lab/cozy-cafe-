@@ -1,0 +1,13 @@
+:root {
+  --bg: #0A0705;
+  --amber: #C17B2F;
+  --deep-brown: #8B4513;
+  --cream: #F5ECD7;
+  --muted: #7A6A55;
+  --gold: #E8C068;
+  --pure-black: #000000;
+
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'Cormorant Garamond', serif;
+  --font-mono: 'Space Mono', monospace;
+}

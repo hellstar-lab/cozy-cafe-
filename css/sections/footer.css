@@ -1,0 +1,80 @@
+/* Cozy Cafe — Footer Styles */
+
+/* ── Footer container ── */
+#footer {
+    background: #000000;
+    padding: 80px 10vw 40px;
+    text-align: center;
+    position: relative;
+    z-index: 5;
+    overflow: hidden;
+}
+
+/* ── Grain overlay on footer ── */
+#footer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    opacity: 0.06;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ── Brand block ── */
+.footer-brand {
+    position: relative;
+    z-index: 1;
+}
+
+/* ── Big title ── */
+.footer-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(48px, 10vw, 140px);
+    color: #F5ECD7;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin: 0;
+    opacity: 0.92;
+}
+
+/* ── Est text ── */
+.footer-est {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: #7A6A55;
+    display: block;
+    margin-top: 16px;
+    text-transform: uppercase;
+}
+
+/* ── Bottom row ── */
+.footer-bottom {
+    position: relative;
+    z-index: 1;
+    margin-top: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: #7A6A55;
+    border-top: 1px solid rgba(193, 123, 47, 0.12);
+    padding-top: 24px;
+    letter-spacing: 0.05em;
+}
+
+/* ── Mobile ── */
+@media (max-width: 640px) {
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .footer-title {
+        font-size: clamp(40px, 12vw, 100px);
+    }
+}

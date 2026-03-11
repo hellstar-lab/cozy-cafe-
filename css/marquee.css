@@ -1,0 +1,32 @@
+/* Cozy Cafe — Marquee Section Styles */
+
+#marquee-strip {
+    width: 100%;
+    overflow: hidden;
+    padding: 20px 0;
+    background: #000;
+    border-top: 1px solid rgba(193, 123, 47, 0.2);
+    border-bottom: 1px solid rgba(193, 123, 47, 0.2);
+    transform-origin: center;
+    transform: translateZ(0);
+    box-shadow: 
+        0 0 20px rgba(193, 123, 47, 0.1),
+        0 0 40px rgba(193, 123, 47, 0.05);
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    transform: translate3d(0,0,0);
+    will-change: transform;
+}
+
+.marquee-content {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(12px, 1.5vw, 16px);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #C17B2F;
+    white-space: nowrap;
+    padding-right: 60px;
+}

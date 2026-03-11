@@ -1,0 +1,209 @@
+/* Cozy Cafe — Hero Section Styles */
+
+body {
+    --flash-opacity: 0;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: #ffffff;
+    z-index: 99999;
+    opacity: var(--flash-opacity);
+    pointer-events: none;
+}
+
+#preloader {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #000000;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    will-change: transform, opacity;
+}
+
+.preloader-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.preloader-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(48px, 8vw, 100px);
+    color: #F5ECD7;
+    letter-spacing: 0.08em;
+    margin: 0;
+    display: inline-flex;
+    perspective: 800px;
+    overflow: hidden;
+}
+
+.preloader-title span {
+    display: inline-block;
+    opacity: 0; /* Fallback */
+    transform-origin: center top;
+    will-change: transform, opacity;
+}
+
+.preloader-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    width: 100%;
+    background: rgba(255,255,255,0.08);
+}
+
+.preloader-progress {
+    height: 100%;
+    width: 0%;
+    background: #C17B2F;
+    will-change: transform, opacity;
+}
+
+#hero {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: #000;
+}
+
+#hero-canvas {
+    display: none;   /* video is the cinematic hero — 3D canvas removed */
+}
+
+#hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.72;
+    z-index: 1;
+}
+
+/* Cinematic dark overlay */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 80% 60% at 50% 50%, rgba(0,0,0,0) 20%, rgba(0,0,0,0.65) 100%),
+        linear-gradient(to bottom,
+            rgba(10,7,5,0.55) 0%,
+            rgba(10,7,5,0.0) 35%,
+            rgba(10,7,5,0.0) 65%,
+            rgba(10,7,5,0.88) 100%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: clamp(80px, 14vw, 200px);
+    letter-spacing: -0.02em;
+    line-height: 0.9;
+    color: #F5ECD7;
+    margin: 0;
+}
+
+.word-cozy {
+    display: block;
+}
+
+.word-cafe {
+    display: block;
+    color: transparent;
+    -webkit-text-stroke: 1px #F5ECD7;
+}
+
+.hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(18px, 2vw, 28px);
+    color: #7A6A55;
+    margin-top: 24px;
+    letter-spacing: 0.05em;
+}
+
+.scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #7A6A55;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.scroll-hint .arrow {
+    display: inline-block;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+}
+
+/* Scroll hint pulses in opacity (checklist item 2) */
+@keyframes hintPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* Applied after heroReveal via GSAP — overrides opacity:0 initial state */
+.scroll-hint {
+    animation: hintPulse 2.5s ease-in-out infinite;
+    animation-delay: 0.5s;
+}
+
+.hero-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(193,123,47,0.15) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.section-label {
+    font-family: 'Space Mono', monospace;
+    font-weight: 400;
+    color: #E8C068;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 2vh;
+}
